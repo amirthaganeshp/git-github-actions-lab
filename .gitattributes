@@ -1,0 +1,5 @@
+* text=auto
+*.sh text eol=lf
+*.yml text eol=lf
+commit-msg text eol=lf
+pre-push text eol=lf

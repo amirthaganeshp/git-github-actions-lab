@@ -1,0 +1,37 @@
+[project]
+name = "git-github-actions-lab"
+version = "0.1.0"
+description = "Practical Git workflows, client-side hooks, conventional changelog automation, and reusable GitHub Actions CI pipelines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "01_git_internals_and_workflows",
+    "02_git_hooks",
+    "03_reusable_workflows",
+    "04_release_and_changelog",
+]
+pythonpath = [
+    "01_git_internals_and_workflows",
+    "02_git_hooks",
+    "03_reusable_workflows",
+    "04_release_and_changelog",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
