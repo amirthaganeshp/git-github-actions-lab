@@ -1,0 +1,22 @@
+from pathlib import Path
+
+from validate_workflows import validate_workflow_file, validate_workflows_dir
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_repo_github_workflows_pass_policy():
+    wf_dir = REPO_ROOT / ".github" / "workflows"
+    issues = validate_workflows_dir(wf_dir)
+    assert issues == []
+
+
+def test_validate_workflow_flags_missing_permissions(tmp_path: Path):
+    wf = tmp_path / "bad.yml"
+    wf.write_text(
+        "name: Bad\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n",
+        encoding="utf-8",
+    )
+    issues = validate_workflow_file(wf)
+    assert len(issues) == 1
+    assert "permissions" in issues[0].message
