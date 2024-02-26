@@ -20,3 +20,8 @@ def test_validate_workflow_flags_missing_permissions(tmp_path: Path):
     issues = validate_workflow_file(wf)
     assert len(issues) == 1
     assert "permissions" in issues[0].message
+
+
+def test_starter_workflow_template_passes_policy():
+    tmpl = REPO_ROOT / "00_github_actions_basics" / "workflow_template.yml"
+    assert validate_workflow_file(tmpl) == []
