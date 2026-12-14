@@ -2,6 +2,8 @@
 
 Practical Git tooling, enforceable hooks, workflow YAML validation, and reusable GitHub Actions CI patterns.
 
+**Live Interactive Visual Lab:** https://amirthaganeshp.github.io/git-github-actions-lab/
+
 ## Modules
 
 | Module | Contents | Purpose |

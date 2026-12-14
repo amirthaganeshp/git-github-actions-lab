@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git &amp; GitHub Actions Lab | Visual Guide</title>
+  <meta name="description" content="Interactive visual explorer for the 4-zone Git workflow, git-scm cheat sheet commands, GitHub Actions CI YAML anatomy, git hooks, and automated changelogs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">Git &amp; GitHub Actions Lab</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/git-github-actions-lab" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Git Internals · Hooks · GitHub Actions CI/CD</p>
+      <h1>Git &amp; GitHub Actions Visually Explained</h1>
+      <p class="lead">
+        Step through the 4-zone Git lifecycle, explore the <code>git-scm.com/cheat-sheet</code> command families, and inspect least-privilege GitHub Actions workflow YAML anatomy.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <h2>0. Interactive 4-Zone Git Workflow Simulator</h2>
+        <p>Click each Git command in order to watch changes move across Working Directory → Staging Index → Local Repository → Remote <code>origin/main</code>.</p>
+      </div>
+      <div class="seg-buttons">
+        <button type="button" class="seg-btn" id="gEdit">1. Edit File</button>
+        <button type="button" class="seg-btn" id="gAdd">2. git add app.py</button>
+        <button type="button" class="seg-btn" id="gCommit">3. git commit -m "feat: ..."</button>
+        <button type="button" class="seg-btn" id="gPush">4. git push origin main</button>
+        <button type="button" class="seg-btn" id="gReset">↺ Reset</button>
+      </div>
+      <div id="zonesGrid" class="zones"></div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head">
+          <h2>1. Git Cheat-Sheet Command Explorer</h2>
+          <p>Filter common workflows across Branching, Undoing, Inspecting, and Syncing.</p>
+        </div>
+        <div id="gitTabs" class="seg-buttons"></div>
+        <div id="gitCards" class="card-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>2. GitHub Actions Workflow Anatomy (<code>workflow_template.yml</code>)</h2>
+          <p>Click a key block to highlight how triggers, permissions, jobs, and caching execute on GitHub runners.</p>
+        </div>
+        <div id="ghaTabs" class="seg-buttons"></div>
+        <div id="ghaOut" class="term"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/git-github-actions-lab" target="_blank" rel="noopener">git-github-actions-lab</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
