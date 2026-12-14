@@ -48,6 +48,17 @@ function renderGha() {
   document.getElementById('ghaOut').textContent = GHA_BLOCKS.find((x) => x.id === ghaId).yaml;
 }
 
+const REPO = 'https://github.com/amirthaganeshp/git-github-actions-lab/tree/main';
+const MODS = [
+  ['00_git_commands_basics', 'Git 4-area anatomy, git-scm cheat sheet & sandbox demo'],
+  ['00_github_actions_basics', 'Workflow anatomy, triggers/jobs/steps & workflow_template.yml'],
+  ['01_git_internals_and_workflows', 'git_audit.py hygiene audit & README guide'],
+  ['02_git_hooks', 'commit-msg Conventional Commit guard & pre-push file-size guard'],
+  ['03_reusable_workflows', 'validate_workflows.py & least-privilege reusable CI templates'],
+  ['04_release_and_changelog', 'changelog_gen.py automated release notes generator'],
+];
+document.getElementById('modGrid').innerHTML = MODS.map(([m, d]) => `<a class="card" href="${REPO}/${m}" target="_blank" rel="noopener"><strong>${m} ↗</strong><span>${d}</span></a>`).join('');
+
 renderZones();
 renderGitCards();
 renderGha();
