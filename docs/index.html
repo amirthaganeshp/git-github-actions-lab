@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Git &amp; GitHub Actions Lab | Visual Guide</title>
-  <meta name="description" content="Interactive visual explorer for the 4-zone Git workflow, git-scm cheat sheet commands, GitHub Actions CI YAML anatomy, git hooks, and automated changelogs.">
+  <title>Git &amp; GitHub Actions Lab | Visual Diagrams &amp; Cheat Sheet</title>
+  <meta name="description" content="Visual Git architecture (4-zone flow, snapshots, branching, merge vs rebase vs squash vs cherry-pick), full git-scm cheat sheet, and GitHub Actions event-driven hierarchy with reusable workflow templates.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261217b">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -28,18 +28,29 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Git Internals · Hooks · GitHub Actions CI/CD</p>
+      <p class="eyebrow">Distributed Git Architecture · git-scm Cheat Sheet · GitHub Actions CI/CD</p>
       <h1>Git &amp; GitHub Actions Visually Explained</h1>
       <p class="lead">
-        Step through the 4-zone Git lifecycle, explore the <code>git-scm.com/cheat-sheet</code> command families, and inspect least-privilege GitHub Actions workflow YAML anatomy.
+        Interactive diagrams recreating the <strong>4-Zone Git Lifecycle</strong>, <strong>Commit Snapshots</strong>, <strong>Branching / Merge / Rebase / Squash / Cherry-Pick</strong>, the full <code>git-scm.com/cheat-sheet</code>, and <strong>GitHub Actions Core Components &amp; Reusable Templates</strong>.
       </p>
+      <div class="chap-pills">
+        <a href="#ch0">0. 4-Zone Git &amp; Snapshots</a>
+        <a href="#ch1">1. Branch, Merge, Rebase &amp; Cherry-Pick</a>
+        <a href="#ch2">2. Complete Git Cheat Sheet</a>
+        <a href="#ch3">3. GitHub Actions Hierarchy &amp; Templates</a>
+        <a href="#chMods">4. Handbooks &amp; Hooks</a>
+      </div>
     </section>
 
-    <section class="panel">
-      <div class="sec-head">
-        <h2>0. Interactive 4-Zone Git Workflow Simulator</h2>
-        <p>Click each Git command in order to watch changes move across Working Directory → Staging Index → Local Repository → Remote <code>origin/main</code>.</p>
+    <section id="ch0" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>0. Visual Git Architecture: 4-Zone Lifecycle, Local ↔ Remote &amp; Commit Snapshots</h2>
+          <p>Switch views to inspect how changes travel across Working Directory, Staging Area, Local Repo, and Remote GitHub, plus try the live step buttons.</p>
+        </div>
+        <div id="gitDiagramTabs" class="seg-buttons"></div>
       </div>
+      <div id="gitDiagramSvg" class="svg-wrap" style="margin-bottom:10px;"></div>
       <div class="seg-buttons">
         <button type="button" class="seg-btn" id="gEdit">1. Edit File</button>
         <button type="button" class="seg-btn" id="gAdd">2. git add app.py</button>
@@ -50,29 +61,58 @@
       <div id="zonesGrid" class="zones"></div>
     </section>
 
-    <section class="section two-col">
-      <div class="panel">
-        <div class="sec-head">
-          <h2>1. Git Cheat-Sheet Command Explorer</h2>
-          <p>Filter common workflows across Branching, Undoing, Inspecting, and Syncing.</p>
+    <section id="ch1" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>1. Branching, Merging, Rebasing, Squash &amp; Cherry-Pick (Before → After Visuals)</h2>
+          <p>Compare exact commit graphs from the Git Cheat Sheet across Branching, Hotfix Merge, Rebase, Squash, Fast-Forward, and Cherry-Pick.</p>
         </div>
-        <div id="gitTabs" class="seg-buttons"></div>
-        <div id="gitCards" class="card-grid"></div>
+        <div id="branchTabs" class="seg-buttons"></div>
       </div>
-
-      <div class="panel">
-        <div class="sec-head">
-          <h2>2. GitHub Actions Workflow Anatomy (<code>workflow_template.yml</code>)</h2>
-          <p>Click a key block to highlight how triggers, permissions, jobs, and caching execute on GitHub runners.</p>
+      <div class="two-col">
+        <div id="branchSvg" class="svg-wrap"></div>
+        <div>
+          <div id="branchCmds" class="term" style="margin-bottom:10px;"></div>
+          <div id="branchNote" class="card"></div>
         </div>
-        <div id="ghaTabs" class="seg-buttons"></div>
-        <div id="ghaOut" class="term"></div>
       </div>
     </section>
 
-    <section class="section panel">
+    <section id="ch2" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>2. Complete <code>git-scm.com/cheat-sheet</code> Explorer</h2>
+          <p>Search any Git command or filter across Getting Started, Staging, Branching, Combining, Diffing, Undoing, History Edits, Archaeology &amp; Remotes.</p>
+        </div>
+        <div class="inline-controls">
+          <input id="gitSearch" type="text" placeholder="Search (rebase, reflog, blame, stash...)" aria-label="Search Git commands">
+          <div id="gitTabs" class="seg-buttons" style="margin:0;"></div>
+        </div>
+      </div>
+      <div id="gitCards" class="card-grid"></div>
+    </section>
+
+    <section id="ch3" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>3. GitHub Actions: Visual Core Hierarchy, Components &amp; Reusable Templates</h2>
+          <p>Click any component in the event-driven hierarchy below, and switch between Basic CI, Reusable Workflows (<code>workflow_call</code>), Matrix Builds, Secrets, and Caching.</p>
+        </div>
+        <div id="ghaCompTabs" class="seg-buttons"></div>
+      </div>
+      <div id="ghaArchSvg" class="svg-wrap" style="margin-bottom:10px;"></div>
+      <div id="ghaCompNote" class="card" style="margin-bottom:14px;"></div>
+
+      <div class="row-between" style="margin-bottom:8px;">
+        <h3 style="margin:0;font-size:0.96rem;">Production Workflows &amp; Reusable YAML Templates</h3>
+        <div id="ghaTabs" class="seg-buttons" style="margin:0;"></div>
+      </div>
+      <div id="ghaOut" class="term"></div>
+    </section>
+
+    <section id="chMods" class="section panel">
       <div class="sec-head">
-        <h2>3. Git &amp; GitHub Actions Modules (Click to Open Folder on GitHub)</h2>
+        <h2>4. Segmented Git &amp; GitHub Actions Handbooks, Hooks &amp; Audits (Click to Open on GitHub)</h2>
       </div>
       <div id="modGrid" class="card-grid"></div>
     </section>
@@ -81,6 +121,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/git-github-actions-lab" target="_blank" rel="noopener">git-github-actions-lab</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261217b" defer></script>
 </body>
 </html>

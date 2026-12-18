@@ -24,4 +24,6 @@ def test_validate_workflow_flags_missing_permissions(tmp_path: Path):
 
 def test_starter_workflow_template_passes_policy():
     tmpl = REPO_ROOT / "00_github_actions_basics" / "workflow_template.yml"
+    reusable = REPO_ROOT / "00_github_actions_basics" / "reusable_ci_template.yml"
     assert validate_workflow_file(tmpl) == []
+    assert validate_workflow_file(reusable) == []
